@@ -6,29 +6,27 @@
 <title>Link in Bio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-  /* Layout idea: one 440px column. Tan photo header, bold serif name, italic bio, round icon row, two-way image cards with tan buttons, outlined bar at the bottom. */
+  /* Layout idea: one 440px column on soft white. Round photo beside a script name, a freebie spotlight with a tablet mock, then wide outlined buttons in rose tan. */
   :root {
-    --blush: #f7f1ed;
-    --card: #ffffff;
-    --tan: #b8956f;
-    --tan-deep: #a07d58;
-    --header: #bba998;
-    --ink: #1b1613;
-    --muted: #5d5650;
-    --edge: #e9dfd7;
-    --display: "Playfair Display", Georgia, "Times New Roman", serif;
-    --body: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+    --white: #fdfcfb;
+    --blush: #f5efeb;
+    --rose: #b58f7e;
+    --rose-deep: #9a7564;
+    --ink: #1a1614;
+    --muted: #6a5f58;
+    --script: "Mrs Saint Delafield", "Brush Script MT", cursive;
+    --body: "Jost", "Helvetica Neue", Arial, sans-serif;
     color-scheme: light;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { background: #e8e1da; }
+  html { background: var(--blush); }
   body {
-    background: #e8e1da;
+    background: var(--blush);
     color: var(--ink);
     font-family: var(--body);
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.5;
     min-height: 100%;
     display: flex;
@@ -37,155 +35,164 @@
   .page {
     width: 100%;
     max-width: 440px;
-    background: var(--blush);
+    background: var(--white);
     min-height: 100vh;
-    padding-bottom: 28px;
+    padding: 36px 22px 28px;
   }
 
-  /* Header photo */
-  .photo {
-    height: 320px;
+  /* Top: photo + name */
+  .top { display: flex; align-items: center; gap: 14px; }
+  .avatar {
+    flex: none;
+    width: 148px; height: 148px;
+    border-radius: 50%;
     overflow: hidden;
-    background:
-      radial-gradient(ellipse at 50% 85%, #d3c5b6 0%, transparent 60%),
-      var(--header);
-    display: grid;
-    place-items: center;
+    background: var(--blush);
   }
-  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; display: block; }
-  .photo span {
-    font-size: 11px;
-    letter-spacing: 0.18em;
+  .avatar img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; display: block; }
+  .name { min-width: 0; }
+  .name h1 {
+    font-family: var(--script);
+    font-weight: 400;
+    font-size: 84px;
+    line-height: 0.8;
+    color: var(--ink);
+  }
+  .name span {
+    display: block;
+    margin-top: 6px;
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: rgba(255,255,255,0.8);
-    border: 1px dashed rgba(255,255,255,0.65);
-    padding: 7px 14px;
   }
 
-  /* Intro */
-  .intro { text-align: center; padding: 22px 24px 0; }
-  .intro h1 {
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: 30px;
-    line-height: 1.15;
-    color: var(--tan);
-  }
-  .intro p {
-    margin-top: 8px;
-    font-style: italic;
+  .bio {
+    margin-top: 18px;
+    text-align: center;
     color: var(--muted);
-    font-size: 15px;
+    font-size: 16px;
     text-wrap: balance;
   }
   .socials {
-    margin-top: 16px;
+    margin-top: 14px;
     display: flex;
     justify-content: center;
-    gap: 12px;
+    gap: 14px;
     list-style: none;
   }
   .socials a {
     display: grid;
     place-items: center;
     width: 38px; height: 38px;
+    border: 1px solid var(--rose);
     border-radius: 50%;
-    background: var(--tan);
-    color: #fff;
-    transition: background 0.15s;
+    color: var(--rose-deep);
+    transition: background 0.15s, color 0.15s;
   }
-  .socials a:hover { background: var(--tan-deep); }
-  .socials svg { width: 20px; height: 20px; fill: currentColor; }
+  .socials a:hover { background: var(--rose); color: #fff; }
+  .socials svg { width: 19px; height: 19px; fill: currentColor; }
 
-  /* Cards */
-  .cards { display: flex; flex-direction: column; gap: 14px; padding: 20px 16px 0; list-style: none; }
-  .card {
+  /* Freebie spotlight */
+  .spot {
+    margin-top: 26px;
     display: grid;
-    grid-template-columns: 1fr 120px;
+    grid-template-columns: 1fr 112px;
     gap: 14px;
     align-items: center;
-    background: var(--card);
-    border: 1px solid var(--edge);
-    border-radius: 14px;
-    padding: 14px;
   }
-  .card.flip { grid-template-columns: 120px 1fr; }
-  .card.flip .thumb { order: -1; }
-  .card h2 {
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: 18px;
-    line-height: 1.2;
+  .spot .hey {
+    font-family: var(--script);
+    font-size: 38px;
+    line-height: 0.9;
+    color: var(--ink);
+  }
+  .spot h2 {
+    margin-top: 2px;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--rose);
+    line-height: 1.25;
     text-wrap: balance;
   }
-  .card p { margin-top: 6px; font-size: 13px; color: var(--muted); }
-  .btn {
+  .spot .dl {
     display: inline-block;
     margin-top: 12px;
-    background: var(--tan);
+    background: var(--rose);
     color: #fff;
     text-decoration: none;
     font-size: 13px;
     font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
     padding: 9px 16px;
-    border-radius: 4px;
     transition: background 0.15s;
   }
-  .btn:hover { background: var(--tan-deep); }
-  .thumb {
-    align-self: stretch;
-    min-height: 150px;
+  .spot .dl:hover { background: var(--rose-deep); }
+  .tablet {
+    border: 4px solid #17130f;
     border-radius: 10px;
-    background: linear-gradient(165deg, #e2d4c3, #c2a583);
+    aspect-ratio: 3 / 4;
+    background: linear-gradient(165deg, #e5d6cc, var(--rose));
     display: grid;
-    place-items: center;
+    place-items: end center;
+    padding: 6px;
     text-align: center;
-    padding: 8px;
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.9);
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    color: #fff;
+    box-shadow: 0 8px 14px rgba(60, 40, 30, 0.18);
   }
 
-  /* Bottom bar */
-  .bar {
-    margin: 14px 16px 0;
+  /* Buttons */
+  .links { margin-top: 30px; display: flex; flex-direction: column; gap: 16px; list-style: none; }
+  .links a {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    min-height: 56px;
-    background: var(--card);
-    border: 1px solid #d9c8b8;
-    border-radius: 10px;
-    color: var(--tan);
+    min-height: 58px;
+    padding: 10px 14px;
+    border: 2px solid var(--rose);
+    color: var(--ink);
     text-decoration: none;
-    font-weight: 600;
-    font-size: 14px;
-    letter-spacing: 0.06em;
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 0.28em;
     text-transform: uppercase;
-    transition: background 0.15s;
+    text-align: center;
+    transition: background 0.15s, color 0.15s;
   }
-  .bar:hover { background: #fbf7f3; }
+  .links a:hover { background: var(--rose); color: #fff; }
 
-  footer { text-align: center; font-size: 12px; color: var(--muted); padding: 24px 20px 0; }
+  footer { margin-top: 30px; text-align: center; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 
-  a:focus-visible { outline: 2px solid var(--tan-deep); outline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--rose-deep); outline-offset: 3px; }
 
   @media (max-width: 380px) {
-    .card, .card.flip { grid-template-columns: 1fr 96px; }
-    .card.flip { grid-template-columns: 96px 1fr; }
+    .avatar { width: 116px; height: 116px; }
+    .name h1 { font-size: 68px; }
+    .name span { font-size: 12px; }
+    .spot { grid-template-columns: 1fr 92px; }
+    .links a { font-size: 13px; letter-spacing: 0.2em; }
   }
 </style>
 </head>
 <body>
 <main class="page">
 
-  <div class="photo"><img src="ally.jpg" alt="Ally smiling in a green plaid dress"></div>
+  <header>
+    <div class="top">
+      <div class="avatar"><img src="ally.jpg" alt="Ally smiling in a green plaid dress"></div>
+      <div class="name">
+        <h1>Ally</h1>
+        <span>Rooted With Ally</span>
+      </div>
+    </div>
 
-  <header class="intro">
-    <h1>Ally</h1>
-    <p>Hi friend, I'm Ally. Homeschool mom, coffee sipper and Jesus follower. Pull up a chair, you're so welcome here. 🤍</p>
+    <p class="bio">Hi friend, I'm Ally. Homeschool mom, coffee sipper and Jesus follower. Pull up a chair, you're so welcome here. 🤍</p>
+
     <ul class="socials" aria-label="Social links">
       <li><a href="https://instagram.com/rootedwithally" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.2 5.8a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg></a></li>
       <li><a href="https://tiktok.com/@rootedwithally" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16.6 2h-3.2v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.1 6.1 0 1 0 5.2 6.1V8.6a7.6 7.6 0 0 0 4.4 1.4V6.8a4.5 4.5 0 0 1-4.4-4.8z"/></svg></a></li>
@@ -193,34 +200,20 @@
   </header>
 
   <!-- Replace each # below with your real link -->
-  <ul class="cards">
-    <li class="card">
-      <div>
-        <h2>Faith without the performance</h2>
-        <p>Resources for moms who love God and are tired. Start with the free one.</p>
-        <a class="btn" href="#" data-todo="stan">Shop my Stan Store</a>
-      </div>
-      <div class="thumb">Stan Store photo</div>
-    </li>
-    <li class="card flip">
-      <div>
-        <h2>Honest words for the hard days</h2>
-        <p>Letters for moms running on fumes. New mercies every day.</p>
-        <a class="btn" href="#" data-todo="substack">Read on Substack</a>
-      </div>
-      <div class="thumb">Substack photo</div>
-    </li>
-    <li class="card">
-      <div>
-        <h2>Our everyday favorites</h2>
-        <p>Things I use in real mom life at home.</p>
-        <a class="btn" href="#" data-todo="walmart">Shop my Walmart picks</a>
-      </div>
-      <div class="thumb">Walmart photo</div>
-    </li>
-  </ul>
+  <section class="spot">
+    <div>
+      <p class="hey">Hey friend!</p>
+      <h2>Get my free guide for the hard mom moments</h2>
+      <a class="dl" href="#" data-todo="freebie">Download it here</a>
+    </div>
+    <div class="tablet">Free guide cover</div>
+  </section>
 
-  <a class="bar" href="https://instagram.com/rootedwithally" target="_blank" rel="noopener">Follow along on Instagram <span aria-hidden="true">&rarr;</span></a>
+  <ul class="links">
+    <li><a href="#" data-todo="stan">My Stan Store</a></li>
+    <li><a href="#" data-todo="substack">My Substack</a></li>
+    <li><a href="#" data-todo="walmart">My Walmart Storefront</a></li>
+  </ul>
 
   <footer>&copy; 2026 Rooted With Ally</footer>
 </main>
