@@ -6,7 +6,7 @@
 <title>Link in Bio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mr+De+Haviland&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Allison&family=Mrs+Saint+Delafield&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   /* Layout idea: one 440px column on soft white. Round photo beside a script name, a freebie spotlight with a tablet mock, then wide outlined buttons in rose tan. */
   :root {
@@ -16,7 +16,8 @@
     --rose-deep: #9a7564;
     --ink: #1a1614;
     --muted: #6a5f58;
-    --script: "Mr De Haviland", "Brush Script MT", cursive;
+    --script: "Allison", "Brush Script MT", cursive;
+    --hey: "Mrs Saint Delafield", "Brush Script MT", cursive;
     --body: "Jost", "Helvetica Neue", Arial, sans-serif;
     color-scheme: light;
   }
@@ -54,14 +55,16 @@
   .name h1 {
     font-family: var(--script);
     font-weight: 400;
-    font-size: 96px;
-    line-height: 0.85;
+    font-size: 104px;
+    line-height: 0.9;
+    -webkit-text-stroke: 0.6px var(--ink);
     color: var(--ink);
   }
   .name span {
     display: block;
-    margin-top: 6px;
-    font-size: 15px;
+    margin-top: 12px;
+    padding-left: 6px;
+    font-size: 14px;
     font-weight: 400;
     letter-spacing: 0.22em;
     text-transform: uppercase;
@@ -102,11 +105,11 @@
     align-items: center;
   }
   .spot .hey {
-    font-family: var(--script);
-    font-size: 44px;
+    font-family: var(--hey);
+    font-size: 46px;
     line-height: 0.9;
     display: inline-block;
-    transform: rotate(-6deg);
+    transform: rotate(-11deg);
     transform-origin: left bottom;
     color: var(--ink);
   }
@@ -175,7 +178,7 @@
 
   @media (max-width: 380px) {
     .avatar { width: 116px; height: 116px; }
-    .name h1 { font-size: 76px; }
+    .name h1 { font-size: 80px; }
     .name span { font-size: 12px; }
     .spot { grid-template-columns: 1fr 92px; }
     .links a { font-size: 13px; letter-spacing: 0.2em; }
