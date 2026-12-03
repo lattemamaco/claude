@@ -96,62 +96,8 @@
   .socials a:hover { background: var(--rose); color: #fff; }
   .socials svg { width: 19px; height: 19px; fill: currentColor; }
 
-  /* Freebie spotlight */
-  .spot {
-    margin-top: 26px;
-    display: grid;
-    grid-template-columns: 1fr 112px;
-    gap: 14px;
-    align-items: center;
-  }
-  .spot .hey {
-    font-family: var(--hey);
-    font-size: 46px;
-    line-height: 0.9;
-    display: inline-block;
-    color: var(--ink);
-  }
-  .spot h2 {
-    margin-top: 2px;
-    font-size: 17px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--rose);
-    line-height: 1.25;
-    text-wrap: balance;
-  }
-  .spot .dl {
-    display: inline-block;
-    margin-top: 12px;
-    background: var(--rose);
-    color: #fff;
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    padding: 9px 16px;
-    transition: background 0.15s;
-  }
-  .spot .dl:hover { background: var(--rose-deep); }
-  .tablet {
-    border: 4px solid #17130f;
-    border-radius: 10px;
-    aspect-ratio: 3 / 4;
-    background: linear-gradient(165deg, #e5d6cc, var(--rose));
-    display: grid;
-    place-items: end center;
-    padding: 6px;
-    text-align: center;
-    font-size: 9px;
-    letter-spacing: 0.08em;
-    color: #fff;
-    box-shadow: 0 8px 14px rgba(60, 40, 30, 0.18);
-  }
-
   /* Buttons */
-  .links { margin-top: 30px; display: flex; flex-direction: column; gap: 16px; list-style: none; }
+  .links { margin-top: 28px; display: flex; flex-direction: column; gap: 16px; list-style: none; }
   .links a {
     display: flex;
     align-items: center;
@@ -178,7 +124,6 @@
     .avatar { width: 116px; height: 116px; }
     .name h1 { font-size: 80px; }
     .name span { font-size: 12px; }
-    .spot { grid-template-columns: 1fr 92px; }
     .links a { font-size: 13px; letter-spacing: 0.2em; }
   }
 </style>
@@ -204,14 +149,6 @@
   </header>
 
   <!-- Replace each # below with your real link -->
-  <section class="spot">
-    <div>
-      <p class="hey">Hey friend!</p>
-      <h2>Get my free guide for the hard mom moments</h2>
-      <a class="dl" href="#" data-todo="freebie">Download it here</a>
-    </div>
-    <div class="tablet">Free guide cover</div>
-  </section>
 
   <ul class="links">
     <li><a href="#" data-todo="stan">My Stan Store</a></li>
