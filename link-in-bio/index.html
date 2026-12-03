@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Link in Bio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allison&family=Mrs+Saint+Delafield&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Layout idea: one 440px column on soft white. Round photo beside a script name, a freebie spotlight with a tablet mock, then wide outlined buttons in rose tan. */
+  :root {
+    --white: #fdfcfb;
+    --blush: #f5efeb;
+    --rose: #b58f7e;
+    --rose-deep: #9a7564;
+    --ink: #1a1614;
+    --muted: #6a5f58;
+    --script: "Allison", "Brush Script MT", cursive;
+    --hey: "Mrs Saint Delafield", "Brush Script MT", cursive;
+    --body: "Jost", "Helvetica Neue", Arial, sans-serif;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--blush); }
+  body {
+    background: var(--blush);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.5;
+    min-height: 100%;
+    display: flex;
+    justify-content: center;
+  }
+  .page {
+    width: 100%;
+    max-width: 440px;
+    background: var(--white);
+    min-height: 100vh;
+    padding: 36px 22px 28px;
+  }
+
+  /* Top: photo + name */
+  .top { display: flex; align-items: center; gap: 14px; }
+  .avatar {
+    flex: none;
+    width: 148px; height: 148px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--blush);
+  }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; display: block; }
+  .name { min-width: 0; }
+  .name h1 {
+    font-family: var(--script);
+    font-weight: 400;
+    font-size: 104px;
+    line-height: 0.9;
+    -webkit-text-stroke: 0.6px var(--ink);
+    color: var(--ink);
+  }
+  .name span {
+    display: block;
+    margin-top: 12px;
+    padding-left: 6px;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .bio {
+    margin-top: 18px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 16px;
+    text-wrap: balance;
+  }
+  .socials {
+    margin-top: 14px;
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    list-style: none;
+  }
+  .socials a {
+    display: grid;
+    place-items: center;
+    width: 38px; height: 38px;
+    border: 1px solid var(--rose);
+    border-radius: 50%;
+    color: var(--rose-deep);
+    transition: background 0.15s, color 0.15s;
+  }
+  .socials a:hover { background: var(--rose); color: #fff; }
+  .socials svg { width: 19px; height: 19px; fill: currentColor; }
+
+  /* Buttons */
+  .links { margin-top: 28px; display: flex; flex-direction: column; gap: 16px; list-style: none; }
+  .links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 58px;
+    padding: 10px 14px;
+    border: 2px solid var(--rose);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    text-align: center;
+    transition: background 0.15s, color 0.15s;
+  }
+  .links a:hover { background: var(--rose); color: #fff; }
+
+  footer { margin-top: 30px; text-align: center; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+  a:focus-visible { outline: 2px solid var(--rose-deep); outline-offset: 3px; }
+
+  @media (max-width: 380px) {
+    .avatar { width: 116px; height: 116px; }
+    .name h1 { font-size: 80px; }
+    .name span { font-size: 12px; }
+    .links a { font-size: 13px; letter-spacing: 0.2em; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <header>
+    <div class="top">
+      <div class="avatar"><img src="ally.jpg" alt="Ally smiling in a green plaid dress"></div>
+      <div class="name">
+        <h1>Ally</h1>
+        <span>Rooted With Ally</span>
+      </div>
+    </div>
+
+    <p class="bio">Hi friend, I'm Ally. Homeschool mom, coffee sipper and Jesus follower. Pull up a chair, you're so welcome here. 🤍</p>
+
+    <ul class="socials" aria-label="Social links">
+      <li><a href="https://instagram.com/rootedwithally" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.2 5.8a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg></a></li>
+      <li><a href="https://tiktok.com/@rootedwithally" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16.6 2h-3.2v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.1 6.1 0 1 0 5.2 6.1V8.6a7.6 7.6 0 0 0 4.4 1.4V6.8a4.5 4.5 0 0 1-4.4-4.8z"/></svg></a></li>
+    </ul>
+  </header>
+
+  <!-- Replace each # below with your real link -->
+
+  <ul class="links">
+    <li><a href="https://stan.store/RootedWithAlly" target="_blank" rel="noopener">My Stan Store</a></li>
+    <li><a href="https://open.substack.com/pub/rootedwithally" target="_blank" rel="noopener">My Substack</a></li>
+    <li><a href="https://walmrt.us/4j6akW8" target="_blank" rel="noopener">My Walmart Storefront</a></li>
+  </ul>
+
+  <footer>&copy; 2026 Rooted With Ally</footer>
+</main>
+</body>
+</html>
