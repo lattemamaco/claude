@@ -6,7 +6,7 @@
 <title>Link in Bio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mr+De+Haviland&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   /* Layout idea: one 440px column on soft white. Round photo beside a script name, a freebie spotlight with a tablet mock, then wide outlined buttons in rose tan. */
   :root {
@@ -16,7 +16,7 @@
     --rose-deep: #9a7564;
     --ink: #1a1614;
     --muted: #6a5f58;
-    --script: "Mrs Saint Delafield", "Brush Script MT", cursive;
+    --script: "Mr De Haviland", "Brush Script MT", cursive;
     --body: "Jost", "Helvetica Neue", Arial, sans-serif;
     color-scheme: light;
   }
@@ -54,8 +54,8 @@
   .name h1 {
     font-family: var(--script);
     font-weight: 400;
-    font-size: 84px;
-    line-height: 0.8;
+    font-size: 96px;
+    line-height: 0.85;
     color: var(--ink);
   }
   .name span {
@@ -103,8 +103,11 @@
   }
   .spot .hey {
     font-family: var(--script);
-    font-size: 38px;
+    font-size: 44px;
     line-height: 0.9;
+    display: inline-block;
+    transform: rotate(-6deg);
+    transform-origin: left bottom;
     color: var(--ink);
   }
   .spot h2 {
@@ -172,7 +175,7 @@
 
   @media (max-width: 380px) {
     .avatar { width: 116px; height: 116px; }
-    .name h1 { font-size: 68px; }
+    .name h1 { font-size: 76px; }
     .name span { font-size: 12px; }
     .spot { grid-template-columns: 1fr 92px; }
     .links a { font-size: 13px; letter-spacing: 0.2em; }
