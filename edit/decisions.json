@@ -1,0 +1,160 @@
+{
+ "replace": [
+  {
+   "range": [
+    78,
+    79
+   ],
+   "text": "two nights, three days",
+   "note": "Whisper heard '293 days'. Context ('two nights', 'three days' later) says 'two nights, three days'. CONFIRM WITH CREATOR."
+  }
+ ],
+ "phantom": [
+  45,
+  60,
+  61,
+  62,
+  63,
+  64,
+  65,
+  66,
+  67,
+  68,
+  69,
+  70,
+  71,
+  72,
+  83,
+  84,
+  85,
+  86,
+  101,
+  231,
+  232,
+  256,
+  257,
+  263,
+  264,
+  265,
+  266,
+  267,
+  268,
+  269,
+  270,
+  271,
+  272,
+  273,
+  274,
+  275,
+  276,
+  305,
+  306,
+  307,
+  308,
+  309,
+  310,
+  311,
+  312,
+  363,
+  364,
+  365,
+  366,
+  389,
+  390,
+  391,
+  401,
+  402,
+  423
+ ],
+ "drops": [
+  {
+   "range": [
+    0,
+    1
+   ],
+   "kind": "noise",
+   "why": "Start-of-recording tap or click, not speech (Whisper wrote 'Thank you')"
+  },
+  {
+   "range": [
+    2,
+    12
+   ],
+   "kind": "intro_trim",
+   "optional": true,
+   "why": "OPTIONAL hook trim: removes 'I just wanted to hop on here. And first off, say,' so the reel opens on 'For those that are single parents'"
+  },
+  {
+   "range": [
+    52,
+    54
+   ],
+   "kind": "noise",
+   "why": "Breath or mouth noise between 'I have' and 'mad respect'"
+  },
+  {
+   "range": [
+    95,
+    97
+   ],
+   "kind": "retake",
+   "why": "Said 'holy cow, that was hard' then 'That was hard' again. Keeping the last take"
+  },
+  {
+   "range": [
+    119,
+    120
+   ],
+   "kind": "filler",
+   "why": "Filler 'you know'"
+  },
+  {
+   "range": [
+    145,
+    145
+   ],
+   "kind": "filler",
+   "why": "Filler 'um'"
+  },
+  {
+   "range": [
+    197,
+    198
+   ],
+   "kind": "stutter",
+   "why": "Stutter 'ugly -' before 'ugly cry session'"
+  },
+  {
+   "range": [
+    298,
+    298
+   ],
+   "kind": "false_start",
+   "why": "False start 'Parenting?' before you restart with 'Whether you're single or solo parenting'"
+  },
+  {
+   "range": [
+    325,
+    345
+   ],
+   "kind": "retake",
+   "why": "First try at 'I hear you, I feel you in the way, um, with my experience just for like three days, but I see you'. Keeping your clean 'I see you' and your second take 'And I hear you and I feel you'. The 'just three days' aside goes with it"
+  },
+  {
+   "range": [
+    430,
+    436
+   ],
+   "kind": "false_start",
+   "why": "'Just wanted to let you know that' repeats the same line from earlier and trails into 'Don't forget it'"
+  },
+  {
+   "range": [
+    440,
+    444
+   ],
+   "kind": "noise",
+   "why": "Tail noise after you finish, not speech (Whisper wrote 'You're doing an amazing job')"
+  }
+ ]
+}
