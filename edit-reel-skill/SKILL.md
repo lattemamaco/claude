@@ -73,3 +73,7 @@ Add every piece of user feedback below as a dated rule. Keep each rule to one or
 - 2026-12-17 (creator) Wants a typewriter hook with typing sounds in the first 3 seconds, plus chimes and swooshes where they fit.
 - 2026-12-17 (own review) Check actual rendered text width. libass shrinks Poppins to 0.554 of the size you set. Measure with a test frame before trusting any size.
 - 2026-12-17 (own review) SFX peaks sit below speech level. Measure SFX windows against speech RMS after mixing.
+- 2026-12-17 (creator) Too many zoom-ins. Stay at the original wide framing and punch in only on emphasis moments (MAD RESPECT, HOLY COW, ugly cry, gave it to God, I see you, amazing job, closing line). Use an eased 0.18s zoom to 108 to 112 percent about the face, not a hard crop on every cut.
+- 2026-12-17 (creator) Video looked blurry. Source is 720p stretched to 1080p, so denoise lightly (hqdn3d 1.5:1.5:3:3), scale with lanczos once, then sharpen luma only (unsharp 5x5 1.3 plus 3x3 0.6). Never touch colour. Compare face crops at 100 percent before and after.
+- 2026-12-17 (creator) Use a real cow photo for the HOLY COW sticker, not a cartoon. Cut it out with a border flood fill on the white background, crop to head and shoulders, fade the lower edge, add a white sticker edge. Photo lives in assets/cow_photo.jpg.
+- 2026-12-17 (own review) Keep the final file near 60 MB (crf 21, maxrate 8M). The first crf 16 render was 164 MB, and the creator already hit a storage warning on her device.

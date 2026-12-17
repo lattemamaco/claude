@@ -114,25 +114,42 @@ for it in range(4):
     g+=-14-l
 print("audio",l,"LUFS peak",pk)
 # ---------------- video pass 1
-ch=int(round(SH/ZOOM/2)*2); cw=int(round(ch*9/16/2)*2)
-cx=int(min(max(FACE[0]*SW-cw/2,0),SW-cw)); cy=int(min(max(FACE[1]*SH-ch/2,0),SH-ch))
+# emphasis zooms: smooth punch-in only on important phrases (everything else stays at the original framing)
+def span(a_ph,b_ph=None,pre=0.05,post=0.25,amp=0.10,minlen=1.3):
+    i0,i1=find(a_ph); j1=find(b_ph)[1] if b_ph else i1
+    st=words[i0]["s"]-pre; en=words[j1]["e"]+post
+    return {"a":st,"b":max(en,st+minlen),"amp":amp}
+WIN=[span("mad respect",amp=0.10),span("ugly cry",amp=0.08),span("gave it to god",amp=0.08),span("whole entire life",amp=0.08),
+     span("i see you","i feel you",amp=0.10),span("doing an amazing job",amp=0.09),span("most importantly god sees you",amp=0.08),span("don't forget it",amp=0.10)]
+WIN.append({"a":holy_s-0.05,"b":hold1+0.15,"amp":0.12})
+WIN.sort(key=lambda w:w["a"])
+def zexpr(o,dur):
+    parts=[]
+    for k,w in enumerate(WIN):
+        if w["b"]<o-0.3 or w["a"]>o+dur+0.3: continue
+        T=f"(t+{o:.3f})"
+        parts.append(f"st({k},min(max(({T}-{w['a']:.3f})/0.18,0),1)*min(max(({w['b']:.3f}-{T})/0.24,0),1))*0+{w['amp']}*ld({k})*ld({k})*(3-2*ld({k}))")
+    return "1+"+("+".join(f"({p})" for p in parts) if parts else "0")
+SHARP="hqdn3d=1.5:1.5:3:3"; POST="unsharp=5:5:1.3:3:3:0.0,unsharp=3:3:0.6:3:3:0.0,setsar=1"
 import shutil; shutil.rmtree("build/seg",ignore_errors=True); os.makedirs("build/seg"); lst=[]
 for i,s_ in enumerate(segs):
     d=s_["e"]-s_["s"]; h=s_["hold"]; o0=round(s_["o"]*FPS); o1=round((s_["o"]+d+h)*FPS); n=max(1,o1-o0)
-    crop="" if i%2==0 else f"crop={cw}:{ch}:{cx}:{cy},"
     pad=f",tpad=stop_mode=clone:stop_duration={h}" if h else ""
+    Z=zexpr(s_["o"],d+h)
+    if Z=="1+0": scl=f"scale={W}:{H}:flags=lanczos+accurate_rnd"
+    else: scl=f"scale=w='trunc({W}*({Z})/2)*2':h='trunc({H}*({Z})/2)*2':eval=frame:flags=lanczos+accurate_rnd,crop={W}:{H}:x='(iw-{W})*{FACE[0]}':y='(ih-{H})*{FACE[1]}'"
     f=f"build/seg/s{i:03d}.mp4"
-    subprocess.run(["ffmpeg","-v","error","-y","-ss",f"{s_['s']:.4f}","-i",SRC,"-vf",f"{crop}scale={W}:{H}:flags=lanczos,setsar=1,fps={FPS}:round=near{pad}","-frames:v",str(n),
-      "-an","-c:v","libx264","-preset","fast","-crf","12","-pix_fmt","yuv420p","-r",str(FPS),f],check=True); lst.append(f"file 'seg/s{i:03d}.mp4'")
+    subprocess.run(["ffmpeg","-v","error","-y","-ss",f"{s_['s']:.4f}","-i",SRC,"-vf",f"fps={FPS}:round=near{pad},{SHARP},{scl},{POST}","-frames:v",str(n),
+      "-an","-c:v","libx264","-preset","fast","-crf","10","-pix_fmt","yuv420p","-r",str(FPS),f],check=True); lst.append(f"file 'seg/s{i:03d}.mp4'")
 open("build/concat.txt","w").write("\n".join(lst))
 subprocess.run(["ffmpeg","-v","error","-y","-f","concat","-safe","0","-i","build/concat.txt","-c","copy","build/base.mp4"],check=True)
 # ---------------- pass 2: cow sticker + captions
-COWX,COWY=-30,215
+COWX,COWY=15,225
 fc=(f"[1:v]format=rgba,setpts=PTS+{cow_start:.3f}/TB[cow];"
     f"[0:v][cow]overlay=x={COWX}:y={COWY}:eof_action=pass:enable='between(t,{cow_start:.3f},{cow_end:.3f})'[b];"
     f"[b]ass=build/captions_min.ass:fontsdir=build/fonts[v]")
 subprocess.run(["ffmpeg","-v","error","-y","-i","build/base.mp4","-framerate",str(FPS),"-i","build/cow/%03d.png","-i","build/a_norm.wav","-filter_complex",fc,"-map","[v]","-map","2:a",
- "-c:v","libx264","-preset","medium","-crf","18","-pix_fmt","yuv420p","-r",str(FPS),"-colorspace","bt709","-color_primaries","bt709","-color_trc","bt709","-color_range","tv",
+ "-c:v","libx264","-preset","medium","-crf","21","-maxrate","8M","-bufsize","16M","-pix_fmt","yuv420p","-r",str(FPS),"-colorspace","bt709","-color_primaries","bt709","-color_trc","bt709","-color_range","tv",
  "-c:a","aac","-b:a","192k","-ar","48000","-ac","2","-t",f"{total:.3f}","-movflags","+faststart",OUT],check=True)
 json.dump({"mad":[mad_s,mad_e],"holy":holy_s,"hold":[hold0,hold1],"cow":[cow_start,cow_end],"sfx":[[round(a,2),b,c] for a,b,c in sorted(sfx)]},open("build/min_meta.json","w"),indent=1)
 print("done",OUT,total)
