@@ -122,6 +122,8 @@ def span(a_ph,b_ph=None,pre=0.05,post=0.25,amp=0.10,minlen=1.3):
 WIN=[span("mad respect",amp=0.10),span("ugly cry",amp=0.08),span("gave it to god",amp=0.08),span("whole entire life",amp=0.08),
      span("i see you","i feel you",amp=0.10),span("doing an amazing job",amp=0.09),span("most importantly god sees you",amp=0.08),span("don't forget it",amp=0.10)]
 WIN.append({"a":holy_s-0.05,"b":hold1+0.15,"amp":0.12})
+ZOOMS=os.environ.get("REEL_ZOOMS","0")=="1"   # creator said no zoom-ins: off by default
+if not ZOOMS: WIN=[]
 WIN.sort(key=lambda w:w["a"])
 def zexpr(o,dur):
     parts=[]
