@@ -164,5 +164,12 @@
    "kind": "noise",
    "why": "Tail noise after you finish, not speech (Whisper wrote 'You're doing an amazing job')"
   }
+ ],
+ "holds": [
+  {
+   "after_word": 94,
+   "dur": 0.9,
+   "why": "Comedic beat after 'holy cow' for the cow sticker and moo"
+  }
  ]
 }

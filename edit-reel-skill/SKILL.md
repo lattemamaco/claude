@@ -43,6 +43,9 @@ Inputs to read from the user's message: raw video path, optional style reference
 - Output 1080x1920, 30fps, H.264 crf 18, AAC 192k, BT.709 tags, faststart.
 - Write `overlays.json` per `$SK/overlays.example.json`. Each overlay triggers on a phrase in the cleaned script (`at`, optional `n` for the nth match) with styles `pill`, `stat`, `hook`. `*word*` marks gold text.
 
+### Minimal variant (creator's favourite)
+Run `python3 -I $SK/scripts/make_sfx.py` once, copy `$SK/fonts/Poppins-ExtraBold.ttf` to `edit/build/fonts/`, add `"holds"` to decisions.json for any comedic beat, then `python3 -I $SK/scripts/build_reel_minimal.py raw.mp4 final_minimal.mp4`. Style notes are in `$SK/STYLE.minimal.md`. Edit the `HOOK` lines and the special phrases (`mad respect`, `holy cow`) at the top of that script for a new video. The classic pill-and-overlay build is `build_reel.py`.
+
 ## Step 5. Review your own work
 Do all of these before showing anything:
 1. Pull a frame at every overlay and tile them (sheets of 8). Check readability, timing, and no ghosting from two overlays at once.
@@ -66,3 +69,7 @@ Add every piece of user feedback below as a dated rule. Keep each rule to one or
 - 2026-12-17 (own review) Hook text above the head must stay below y 262 and above the hair. Two short lines at 72px fit.
 - 2026-12-17 (own review) Sentence case captions read warmer than all caps for heartfelt content.
 - 2026-12-17 (creator) Confirmed number: "2 nights, 3 days". Always confirm numbers before burning them in.
+- 2026-12-17 (creator) Prefers the minimal style: one heavy lowercase word at a time, like her sample. Funny moments get ALL CAPS gold cards plus a sticker and a sound (MAD RESPECT, HOLY COW with a cow head and a moo).
+- 2026-12-17 (creator) Wants a typewriter hook with typing sounds in the first 3 seconds, plus chimes and swooshes where they fit.
+- 2026-12-17 (own review) Check actual rendered text width. libass shrinks Poppins to 0.554 of the size you set. Measure with a test frame before trusting any size.
+- 2026-12-17 (own review) SFX peaks sit below speech level. Measure SFX windows against speech RMS after mixing.

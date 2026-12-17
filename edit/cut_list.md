@@ -64,4 +64,4 @@ PAUSES OVER 0.3s TRIMMED (each keeps 0.10s): 28 pauses, 15.3s removed
    150.11s to 150.55s  (0.44s)
    150.73s to 151.20s  (0.47s)
 
-RAW 157.0s  ->  CLEAN 108.9s
+RAW 157.0s  ->  CLEAN 109.8s

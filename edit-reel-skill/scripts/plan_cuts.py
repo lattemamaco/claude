@@ -69,6 +69,7 @@ for r in runs:
     segs.append([snap_start(r[0]["s"],lo),snap_end(r[-1]["e"],hi),r])
 # trim long pauses inside each run
 final=[];pauses=[]
+HOLDS={h["after_word"]:h["dur"] for h in D.get("holds",[])}
 for s,e,r in segs:
     f0,f1=fi(s),fi(e); f=f0; cuts=[]
     while f<=f1:
@@ -81,23 +82,23 @@ for s,e,r in segs:
     p=s
     for c0,c1 in cuts:
         if c0<=s+0.01 or c1>=e-0.01: continue
-        final.append([p,c0+KEEP_PAUSE]); pauses.append((c0,c1)); p=c1-KEEP_PAUSE
-    final.append([p,e])
+        final.append([p,c0+KEEP_PAUSE,0]); pauses.append((c0,c1)); p=c1-KEEP_PAUSE
+    final.append([p,e,HOLDS.get(r[-1]["i"],0)])
 # map words to output time
 out=0.0
 for sg in final:
-    sg.append(out); out+=sg[1]-sg[0]
+    sg.append(out); out+=sg[1]-sg[0]+sg[2]
 total=out
 def to_out(t):
-    for s,e,o in final:
+    for s,e,h,o in final:
         if s-0.03<=t<=e+0.03: return o+max(0,min(t,e)-s)
     return None
 cw=[]
 for w in kept:
     m=(w["s"]+w["e"])/2; o=to_out(m)
     if o is None: continue
-    cw.append({"w":w["w"],"s":round(o-(m-w["s"]),3),"e":round(o+(w["e"]-m),3)})
-json.dump({"segments":[{"s":round(s,3),"e":round(e,3),"o":round(o,3)} for s,e,o in final],"words":cw,"total":round(total,3)},open("cuts.json","w"),indent=1)
+    cw.append({"w":w["w"],"s":round(o-(m-w["s"]),3),"e":round(o+(w["e"]-m),3),"i":w["i"]})
+json.dump({"segments":[{"s":round(s,3),"e":round(e,3),"o":round(o,3),"hold":h} for s,e,h,o in final],"words":cw,"total":round(total,3)},open("cuts.json","w"),indent=1)
 # human readable
 L=["CUT LIST (raw timeline)\n"]
 k=1
