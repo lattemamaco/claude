@@ -1,0 +1,95 @@
+[
+ {
+  "id": "hook",
+  "t": 0.0,
+  "dur": 2.7,
+  "style": "hook",
+  "text": "To every parent|doing it *alone*"
+ },
+ {
+  "at": "military base serving",
+  "text": "Partner *serving*",
+  "style": "pill",
+  "dur": 2.0
+ },
+ {
+  "at": "two nights three days",
+  "text": "*2 nights, 3 days*",
+  "style": "stat",
+  "dur": 2.6
+ },
+ {
+  "at": "seven and a half",
+  "text": "*7\u00bd* years old",
+  "style": "stat",
+  "dur": 2.4
+ },
+ {
+  "at": "ugly cry",
+  "text": "*Ugly* cry",
+  "style": "pill",
+  "dur": 1.6
+ },
+ {
+  "at": "gave it to god",
+  "text": "Gave it to *God*",
+  "style": "pill",
+  "dur": 1.3
+ },
+ {
+  "at": "every single day",
+  "text": "*Every* single day",
+  "style": "pill",
+  "dur": 1.7
+ },
+ {
+  "at": "for two nights",
+  "n": 2,
+  "text": "*2 nights*",
+  "style": "stat",
+  "dur": 1.2
+ },
+ {
+  "at": "for three days",
+  "text": "*3 days*",
+  "style": "stat",
+  "dur": 1.2
+ },
+ {
+  "at": "whole entire life",
+  "text": "Their *whole life*",
+  "style": "stat",
+  "dur": 2.0
+ },
+ {
+  "at": "i see you",
+  "text": "*See* \u00b7 *Hear* \u00b7 *Feel*",
+  "style": "stat",
+  "dur": 2.8
+ },
+ {
+  "at": "doing an amazing job",
+  "text": "*Amazing* job",
+  "style": "stat",
+  "dur": 1.9
+ },
+ {
+  "at": "god sees you",
+  "text": "God *sees* you",
+  "style": "pill",
+  "dur": 1.7
+ },
+ {
+  "at": "your child sees it too",
+  "text": "Your child *sees* it too",
+  "style": "pill",
+  "dur": 2.1
+ },
+ {
+  "at": "doing an amazing job",
+  "n": 2,
+  "text": "You're doing an *amazing job*",
+  "style": "pill",
+  "dur": 1.6
+ }
+]

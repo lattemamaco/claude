@@ -7,6 +7,14 @@
    ],
    "text": "two nights, three days",
    "note": "Whisper heard '293 days'. Context ('two nights', 'three days' later) says 'two nights, three days'. CONFIRM WITH CREATOR."
+  },
+  {
+   "range": [
+    209,
+    209
+   ],
+   "text": "gave",
+   "note": "Heard 'Give it to God', audio check heard 'gave'"
   }
  ],
  "phantom": [
